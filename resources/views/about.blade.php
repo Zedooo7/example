@@ -1,9 +1,0 @@
-<x-layout>
-
-    <x-slot:heading>
-        about Page
-    </x-slot:heading>
-
-    <h1>Welcome to the About Page</h1>
-
-</x-layout>
