@@ -16,7 +16,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('employer_id')->nullable()->constrained('employers')->cascadeOnDelete();
             $table->string('title');
-            $table->string('location');
+            $table->string('location')->default('Remote');
             $table->string('type');
             $table->string('salary');
             $table->timestamps();
