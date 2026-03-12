@@ -4,6 +4,7 @@
         Create Job
     </x-slot:heading>
 
+
 <form method="POST" action="/jobs">
     @csrf
     <div class="space-y-12">
@@ -40,14 +41,33 @@
             </div>
 
             <div class="sm:col-span-4">
-            <label for="type" class="block text-sm/6 font-medium text-gray-900">Type</label>
-            <div class="mt-2">
-                <div class="flex items-center rounded-md bg-white pl-3 outline-1 -outline-offset-1 outline-gray-300 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-indigo-600">
-                <input id="type" type="text" name="type" placeholder="Full-time, Part-time, etc." class="block min-w-0 grow bg-white py-1.5 pr-3 pl-1 text-base text-gray-900 placeholder:text-gray-400 focus:outline-none sm:text-sm/6" />
-                </div>
-            </div>
+                <label class="block mb-1 font-semibold">Job Type</label>
+
+                <select name="type" class="border p-2 rounded w-full">
+
+                    <option value="">Choose type</option>
+                    <option value="full-time">Full Time</option>
+                    <option value="part-time">Part Time</option>
+                    <option value="contract">Contract</option>
+                    <option value="internship">Internship</option>
+
+                </select>
             </div>
 
+
+            @if($errors->any())
+                <div class="col-span-full">
+                    <div class="rounded-md bg-red-50 p-4">
+                        <div class="text-sm text-red-700">
+                            <ul>
+                                @foreach($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            @endif
 
 
         </div>
